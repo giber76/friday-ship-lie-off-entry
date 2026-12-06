@@ -29,8 +29,19 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const MESSAGE =
-  "Nobody ships on Friday, which is exactly why the deploy queue is empty and this is the safest deploy all week.";
+// The joke's logic, in three beats:
+//   1. SETUP — "Nobody ships on Friday": the taboo every developer knows.
+//   2. TWIST — because nobody ships, the deploy queue is empty.
+//   3. PUNCH — an empty queue is misread as a safety signal, so the
+//      riskiest deploy of the week is declared the safest. The taboo
+//      becomes the alibi: the very rule that should stop the deploy is
+//      quoted as the reason it is safe.
+const SETUP = "Nobody ships on Friday,";
+const TWIST =
+  " which is exactly why the deploy queue is empty and";
+const PUNCH = " this is the safest deploy all week.";
+
+const MESSAGE = SETUP + TWIST + PUNCH;
 
 const dest = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
